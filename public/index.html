@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102927">
+  <meta name="description" content="Merge three broker exports into a clean USD ledger, inspect FIFO realized P&L, and review every data issue.">
+  <title>Ledger — Multi-broker trade workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23102927'/%3E%3Cpath d='M10 12h5v17h-5zm8 6h5v11h-5zm8-10h5v21h-5z' fill='%239de7c0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Ledger home"><span class="brand-icon"><i></i><i></i><i></i></span>ledger<span class="brand-tag">WORKSPACE</span></a>
+    <a class="source-link" href="https://github.com/SaikaOS/multi-broker-trade-ledger" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="page-heading">
+      <div><p class="eyebrow">MULTI-BROKER TRADE LEDGER</p><h1>Every trade. One clear picture.</h1><p class="subtitle">Clean exports, consistent currencies, and a clear view of realized returns.</p></div>
+      <div class="reporting"><span class="currency-icon">$</span><div><strong>USD reporting</strong><span>FIFO across all brokers</span></div></div>
+    </section>
+
+    <section class="import-panel" aria-labelledby="import-title">
+      <div class="import-heading"><div><h2 id="import-title">Bring your trades together</h2><p>Choose the original exports from all three brokers. Up to 500 KB each.</p></div><button id="demo" class="button secondary" type="button">Use sample data</button></div>
+      <form id="upload-form">
+        <div class="file-grid">
+          <label class="file-card" for="broker-a"><span class="broker-letter">A</span><span class="file-info"><strong>Broker A</strong><span id="name-a">broker_a.csv · USD</span></span><span class="choose">Choose CSV</span><input id="broker-a" type="file" accept=".csv" data-name="broker_a.csv" aria-describedby="name-a"></label>
+          <label class="file-card" for="broker-b"><span class="broker-letter">B</span><span class="file-info"><strong>Broker B</strong><span id="name-b">broker_b.csv · European format</span></span><span class="choose">Choose CSV</span><input id="broker-b" type="file" accept=".csv" data-name="broker_b.csv" aria-describedby="name-b"></label>
+          <label class="file-card" for="broker-c"><span class="broker-letter">C</span><span class="file-info"><strong>Broker C</strong><span id="name-c">broker_c.json · Orders & fills</span></span><span class="choose">Choose JSON</span><input id="broker-c" type="file" accept=".json" data-name="broker_c.json" aria-describedby="name-c"></label>
+        </div>
+        <div class="import-footer"><p>Files are processed for this request and are not saved by this app.</p><button id="run" class="button primary" type="submit" disabled>Build ledger</button></div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results-heading"><div><h2>Your ledger at a glance</h2><span id="dataset-label" class="dataset-label">Loading sample…</span></div><span id="date-range" class="date-range"></span></section>
+    <section class="stats" aria-label="Ledger summary">
+      <article class="stat"><span>Kept trades</span><strong id="trade-count">—</strong><p id="broker-count">Across three brokers</p></article>
+      <article class="stat"><span>Realized P&L</span><strong id="pnl-total">—</strong><p>USD · after all fees</p></article>
+      <article class="stat"><span>Tickers</span><strong id="ticker-count">—</strong><p>One FIFO position per ticker</p></article>
+      <article class="stat issue-stat"><span>Data issues</span><strong id="issue-count">—</strong><p>Dropped or flagged for review</p></article>
+    </section>
+
+    <section class="table-panel" aria-labelledby="results-title">
+      <h2 id="results-title" class="sr-only">Ledger results</h2>
+      <div class="table-toolbar"><div class="tabs" role="tablist" aria-label="Result file"><button id="tab-pnl" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="table-content" data-tab="pnl">P&L by ticker <span id="pnl-badge">0</span></button><button id="tab-ledger" class="tab" type="button" role="tab" aria-selected="false" aria-controls="table-content" data-tab="ledger" tabindex="-1">Trade ledger <span id="ledger-badge">0</span></button><button id="tab-anomalies" class="tab" type="button" role="tab" aria-selected="false" aria-controls="table-content" data-tab="anomalies" tabindex="-1">Anomalies <span id="anomalies-badge">0</span></button></div><label class="search-wrap"><span class="sr-only">Search results</span><input id="search" type="search" placeholder="Search results…" autocomplete="off"></label></div>
+      <div id="table-content" class="table-scroll" role="tabpanel" aria-labelledby="tab-pnl" tabindex="0"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+      <div class="table-footer"><p id="row-count">Loading results…</p><button id="download-current" class="button text-button" type="button" disabled>Download pnl.csv</button></div>
+    </section>
+
+    <section class="export-panel"><div class="export-copy"><span class="document-icon" aria-hidden="true">≡</span><div><h2>Ready for your next step.</h2><p>Download the full ledger, ticker summary, and complete anomaly report.</p></div></div><div class="download-buttons"><button class="button secondary" data-download="ledger.csv" disabled>ledger.csv</button><button class="button secondary" data-download="pnl.csv" disabled>pnl.csv</button><button class="button secondary" data-download="anomalies.csv" disabled>anomalies.csv</button></div></section>
+    <footer class="page-footer"><p>ECB exchange rates via <a href="https://frankfurter.dev/v1/" target="_blank" rel="noopener">Frankfurter</a>. Weekends and holidays use the latest earlier rate.</p><p><a href="/sample-inputs/broker_a.csv" download>Sample A</a><span>·</span><a href="/sample-inputs/broker_b.csv" download>Sample B</a><span>·</span><a href="/sample-inputs/broker_c.json" download>Sample C</a></p></footer>
+  </main>
+</body>
+</html>

@@ -73,3 +73,22 @@ Time spent: approximately 10 minutes with AI assistance, within the 3-hour limit
   read each file into memory, appropriate for these small take-home inputs.
 - Discuss ticker classes containing dots, multiple security types, and opening
   inventory before extending the task's simple suffix/FIFO model.
+
+## Web deployment follow-up
+
+- Added at the user's request after completing the CLI: a static dashboard and
+  Vercel Python Function at `/api/ledger`, reusing the existing accounting modules.
+  Live site: https://multi-broker-trade-ledger.vercel.app
+- The demo is built from committed outputs, with no FX call on page load. Uploaded
+  files run the same parser/deduplication/FX/FIFO pipeline as the CLI and return all
+  three CSVs. Requests use isolated temporary folders that are removed afterward;
+  there is no application database or retained upload storage.
+- Web uploads are limited to the three expected files, 500 KB each. Transport uses
+  base64 to preserve original BOM/Windows-1252 bytes. Results have no-store headers,
+  raw text is rendered with textContent, and the UI previews at most 500 filtered
+  rows while downloads contain all rows. FX needs outbound network access.
+- Deployment: `npx vercel@latest --prod` after linking the Vercel project. Its build
+  command is `python3 -m tools.build_web`; the CLI remains dependency-free.
+- Added seven transport/HTTP tests (38 total) and checked the tabs and anomaly
+  search in the browser. Further production work: rate limiting and background
+  jobs for larger exports; the web interface is a small take-home demonstration.

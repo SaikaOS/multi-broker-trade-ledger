@@ -1,4 +1,4 @@
-# Multi-broker trade ledger
+# [Multi-broker trade ledger](https://multi-broker-trade-ledger.vercel.app)
 Python 3.11+; standard library only (no install step).
 ```sh
 python -m ledger --input data/ --out output/
