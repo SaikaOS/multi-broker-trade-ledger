@@ -56,7 +56,7 @@ def timestamp(value: object, broker: str) -> datetime:
         if not re.fullmatch(pattern, text, flags=re.ASCII):
             raise ValueError("bad date")
         return datetime.strptime(text, fmt).replace(tzinfo=timezone.utc)
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", text):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", text, flags=re.ASCII):
         raise ValueError("timestamp must include a time and offset")
     return datetime.fromisoformat(text).astimezone(timezone.utc)
 
@@ -131,6 +131,8 @@ def read_csv(path: Path, broker: str) -> tuple[list[Trade], list[Anomaly]]:
         if not raw.strip():
             continue
         source = Source(broker, path.name, start, raw)
+        if len(cells) == len(header) - 1 and header[-1] == mapping["fee"]:
+            cells.append("")  # an omitted trailing fee is also a missing fee
         if malformed or len(cells) != len(header):
             anomalies.append(Anomaly(source, "unparseable_number"))
             continue
