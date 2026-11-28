@@ -90,5 +90,7 @@ Time spent: approximately 10 minutes with AI assistance, within the 3-hour limit
 - Deployment: `npx vercel@latest --prod` after linking the Vercel project. Its build
   command is `python3 -m tools.build_web`; the CLI remains dependency-free.
 - Added seven transport/HTTP tests (38 total) and checked the tabs and anomaly
-  search in the browser. Further production work: rate limiting and background
+  search in the browser. A real upload on the production site returned 159 trades
+  and 14 anomalies, and its downloaded pnl.csv matched the CLI output byte for byte.
+  Further production work: rate limiting and background
   jobs for larger exports; the web interface is a small take-home demonstration.
