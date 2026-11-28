@@ -25,7 +25,7 @@ def deduplicate(trades: list[Trade]) -> tuple[list[Trade], list[Anomaly]]:
         else:
             insort(seen, trade.executed_at)
             kept.append(trade)
-    kept.sort(key=lambda trade: (trade.executed_at, trade.trade_id))
+    kept.sort(key=lambda trade: (trade.executed_at.replace(microsecond=0), trade.trade_id))
     return kept, anomalies
 
 
